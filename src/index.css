@@ -1,6 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer utilities {
   .no-scrollbar::-webkit-scrollbar {
@@ -14,9 +13,20 @@
 
 :root {
   --primary-color: #ff0000;
+  --text-color: #0f0f0f;
+  --secondary-bg: #f2f2f2;
+  --border-color: #e5e7eb;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+  --text-color: #f1f1f1;
+  --secondary-bg: #272727;
+  --border-color: #3f3f46;
+  --shadow-color: rgba(0, 0, 0, 0.4);
 }
 
 body {
   margin: 0;
-  font-family: 'Roboto', Arial, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
 }

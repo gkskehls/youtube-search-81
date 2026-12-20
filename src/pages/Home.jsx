@@ -11,11 +11,11 @@ const Home = () => {
         const fetchPopularVideos = async () => {
             try {
                 setLoading(true);
+                setError(null);
                 const popularVideos = await getPopularVideos();
                 setVideos(popularVideos);
             } catch (err) {
-                setError('Failed to load videos.');
-                console.error(err);
+                setError(err.message || '동영상을 불러오는데 실패했습니다.');
             } finally {
                 setLoading(false);
             }
@@ -37,7 +37,7 @@ const Home = () => {
             <h1 style={{ marginBottom: '2rem' }}>Popular Videos</h1>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1rem' }}>
                 {videos.map(video => (
-                    <VideoCard key={video.id} video={video} />
+                    <VideoCard key={video.id?.videoId || video.id} video={video} />
                 ))}
             </div>
         </div>

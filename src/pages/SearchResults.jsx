@@ -40,7 +40,7 @@ const SearchResults = () => {
             ) : (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '2rem' }}>
                     {videos.map((video) => (
-                        <VideoCard key={video.id.videoId || video.etag} video={video} />
+                        <VideoCard key={video.id?.videoId || video.id || video.etag} video={video} />
                     ))}
                 </div>
             )}
